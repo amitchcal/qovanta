@@ -100,3 +100,5 @@ The code-only build contains ten categories, six provided video pairs and four p
 Run `node scripts/test_software_portfolio.js` for availability gating and player-control mock-DOM tests.
 
 Software services use a white-label design and implementation model: reusable UI concepts provide a starting point, and the functioning application is designed and implemented after scope agreement with the customer’s approved name, logo, colours and requirements. Supplied recordings show AccelSMB from Vividha Enterprise UI concepts with synthetic dummy data, not functioning products, customer deployments or Qovanta-branded applications. Public media hosting remains separate from the code repository.
+
+The twelve software thumbnail images are editorial crops of user-supplied synthetic UI concept recordings. Identifiable-looking screen fields are omitted or obscured. They represent visual design concepts, not functional software, verified customer data, clinical guidance or investment recommendations. Four missing sector pairs are marked Coming soon.
