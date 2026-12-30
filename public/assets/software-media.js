@@ -83,5 +83,61 @@ window.QOVANTA_SOFTWARE_MEDIA = {
       "url": null,
       "poster": null
     }
+  },
+  "real-estate": {
+    "owner": {
+      "seconds": 223.6,
+      "approved": false,
+      "url": null,
+      "poster": null
+    },
+    "detailed": {
+      "seconds": 883.28,
+      "approved": false,
+      "url": null,
+      "poster": null
+    }
+  },
+  "fitness": {
+    "owner": {
+      "seconds": 253.1,
+      "approved": false,
+      "url": null,
+      "poster": null
+    },
+    "detailed": {
+      "seconds": 893.8,
+      "approved": false,
+      "url": null,
+      "poster": null
+    }
+  },
+  "home-services": {
+    "owner": {
+      "seconds": 272.2,
+      "approved": false,
+      "url": null,
+      "poster": null
+    },
+    "detailed": {
+      "seconds": 909.73,
+      "approved": false,
+      "url": null,
+      "poster": null
+    }
+  },
+  "wellness": {
+    "owner": {
+      "seconds": 251.1,
+      "approved": false,
+      "url": null,
+      "poster": null
+    },
+    "detailed": {
+      "seconds": 909.22,
+      "approved": false,
+      "url": null,
+      "poster": null
+    }
   }
 };

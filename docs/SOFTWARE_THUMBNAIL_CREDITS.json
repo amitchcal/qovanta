@@ -130,5 +130,93 @@
       640,
       310
     ]
+  },
+  {
+    "thumbnail": "fitness-owner.webp",
+    "duration": "4:13",
+    "provenance": "Editorial crop from user-provided synthetic AccelSMB from Vividha Enterprise UI concept recording. Original video retained privately.",
+    "crop_box": [
+      0,
+      0,
+      640,
+      166
+    ]
+  },
+  {
+    "thumbnail": "fitness-detailed.webp",
+    "duration": "14:54",
+    "provenance": "Editorial crop from user-provided synthetic AccelSMB from Vividha Enterprise UI concept recording. Original video retained privately.",
+    "crop_box": [
+      0,
+      0,
+      640,
+      310
+    ]
+  },
+  {
+    "thumbnail": "home-services-owner.webp",
+    "duration": "4:32",
+    "provenance": "Editorial crop from user-provided synthetic AccelSMB from Vividha Enterprise UI concept recording. Original video retained privately.",
+    "crop_box": [
+      0,
+      0,
+      640,
+      166
+    ]
+  },
+  {
+    "thumbnail": "home-services-detailed.webp",
+    "duration": "15:10",
+    "provenance": "Editorial crop from user-provided synthetic AccelSMB from Vividha Enterprise UI concept recording. Original video retained privately.",
+    "crop_box": [
+      215,
+      0,
+      430,
+      250
+    ]
+  },
+  {
+    "thumbnail": "real-estate-owner.webp",
+    "duration": "3:44",
+    "provenance": "Editorial crop from user-provided synthetic AccelSMB from Vividha Enterprise UI concept recording. Original video retained privately.",
+    "crop_box": [
+      0,
+      0,
+      640,
+      245
+    ]
+  },
+  {
+    "thumbnail": "real-estate-detailed.webp",
+    "duration": "14:43",
+    "provenance": "Editorial crop from user-provided synthetic AccelSMB from Vividha Enterprise UI concept recording. Original video retained privately.",
+    "crop_box": [
+      110,
+      135,
+      630,
+      308
+    ]
+  },
+  {
+    "thumbnail": "wellness-owner.webp",
+    "duration": "4:11",
+    "provenance": "Editorial crop from user-provided synthetic AccelSMB from Vividha Enterprise UI concept recording. Original video retained privately.",
+    "crop_box": [
+      0,
+      0,
+      640,
+      220
+    ]
+  },
+  {
+    "thumbnail": "wellness-detailed.webp",
+    "duration": "15:09",
+    "provenance": "Editorial crop from user-provided synthetic AccelSMB from Vividha Enterprise UI concept recording. Original video retained privately.",
+    "crop_box": [
+      0,
+      0,
+      640,
+      310
+    ]
   }
 ]
