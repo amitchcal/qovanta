@@ -1,0 +1,95 @@
+{
+  "license": "https://www.pexels.com/license/",
+  "photos": [
+    {
+      "id": "7195807",
+      "credit": "Max Vakhtbovych",
+      "key": "hero",
+      "page": "https://www.pexels.com/photo/interior-of-barbershop-with-bright-illumination-7195807/",
+      "src": "https://images.pexels.com/photos/7195807/pexels-photo-7195807.jpeg?auto=compress&dpr=1&h=750&w=1260",
+      "alt": "Bright modern salon interior with an illuminated mirror, styling chair and stocked cosmetics racks",
+      "label": "Salon interior stock photo",
+      "localPath": "assets/hero.webp",
+      "sizeBytes": 152896,
+      "dimensions": [
+        1124,
+        750
+      ]
+    },
+    {
+      "key": "services",
+      "id": "8834077",
+      "credit": "Kampus Production",
+      "page": "https://www.pexels.com/photo/a-client-having-her-hair-cut-by-the-hair-stylist-8834077/",
+      "alt": "Close-up of professional hair cutting in a salon",
+      "label": "Hair service stock photo",
+      "src": "https://images.pexels.com/photos/8834077/pexels-photo-8834077.jpeg?auto=compress&dpr=1&h=750&w=1260",
+      "localPath": "assets/services.webp",
+      "sizeBytes": 46448,
+      "dimensions": [
+        1124,
+        750
+      ]
+    },
+    {
+      "key": "about",
+      "id": "10317447",
+      "credit": "Ron Lach",
+      "page": "https://www.pexels.com/photo/seat-in-hairdressing-beauty-salon-10317447/",
+      "src": "https://images.pexels.com/photos/10317447/pexels-photo-10317447.jpeg?auto=compress&dpr=1&h=750&w=1260",
+      "alt": "Salon station featuring a decorative mirror and a wooden shelf",
+      "label": "Salon environment stock photo",
+      "localPath": "assets/about.webp",
+      "sizeBytes": 32064,
+      "dimensions": [
+        500,
+        750
+      ]
+    },
+    {
+      "id": "5368626",
+      "credit": "Sergey Makashin",
+      "key": "galleryHair",
+      "page": "https://www.pexels.com/photo/smiling-hairdresser-straightening-hair-of-female-client-5368626/",
+      "src": "https://images.pexels.com/photos/5368626/pexels-photo-5368626.jpeg?auto=compress&dpr=1&h=750&w=1260",
+      "alt": "Hairdresser actively styling a seated customer's hair in a salon",
+      "label": "Styling stock photo",
+      "localPath": "assets/galleryHair.webp",
+      "sizeBytes": 97058,
+      "dimensions": [
+        1125,
+        750
+      ]
+    },
+    {
+      "key": "galleryBeauty",
+      "id": "6135675",
+      "credit": "Gabriel Puyén",
+      "page": "https://www.pexels.com/photo/photo-of-a-person-s-hand-getting-a-manicure-6135675/",
+      "alt": "A close-up of a manicure treatment",
+      "label": "Nail care stock photo",
+      "src": "https://images.pexels.com/photos/6135675/pexels-photo-6135675.jpeg?auto=compress&dpr=1&h=750&w=1260",
+      "localPath": "assets/galleryBeauty.webp",
+      "sizeBytes": 17546,
+      "dimensions": [
+        500,
+        750
+      ]
+    },
+    {
+      "id": "34025154",
+      "credit": "Fahad Puthawala",
+      "key": "galleryBridal",
+      "page": "https://www.pexels.com/photo/professional-makeup-artist-applying-bridal-makeup-34025154/",
+      "src": "https://images.pexels.com/photos/34025154/pexels-photo-34025154/free-photo-of-professional-makeup-artist-applying-bridal-makeup.jpeg?auto=compress&dpr=1&h=750&w=1260",
+      "alt": "Makeup artist applying bridal makeup to a South Asian woman wearing traditional attire",
+      "label": "Bridal makeup stock photo",
+      "localPath": "assets/galleryBridal.webp",
+      "sizeBytes": 59766,
+      "dimensions": [
+        500,
+        750
+      ]
+    }
+  ]
+}

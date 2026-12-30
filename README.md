@@ -1,5 +1,84 @@
-# Qovanta
+# Qovanta — complete static portfolio website
 
-Public-facing source for Qovanta's digital-services website and clearly labeled industry concept demos.
+**Review/staging release. Planned production hostname: qovanta.online.** Qovanta is Amit Chakraborty's independent digital-services brand. This package contains a fresh, self-contained, desktop/mobile portfolio website; it does not configure the public domain, send customer messages, or accept payments.
 
-**Release workflow:** `develop` holds the website review candidate; `main` remains the approved-release branch. Only an explicitly approved release should be published to a production host or custom domain. Do not commit client data, credentials, private contracts, CRM data, internal business documents or private source material.
+## What is included
+
+- Seven core pages: Home, Services, Portfolio, About, Contact, Privacy and Terms.
+- Five functional fictional concept demos: salon (Aurelle House, latest full-photo version with Editorial Ivory, Soft Rose and Light Mauve), real estate, interiors, restaurants and consultants.
+- Three additional industry tiles marked as planned, without dead demo links.
+- Original Qovanta logo mark, favicon, shared responsive CSS and lightweight navigation/enquiry-draft script.
+- Qovanta salon brochure available at `public/downloads/qovanta-salon-brochure.pdf`.
+- Local compressed stock images and source/credit manifests in `docs/`. Appearance in a concept is not client work or endorsement.
+- Contact page creates a copyable plain-text draft in browser memory. No backend, transmission, saved data, live email/WhatsApp, calendar booking, analytics or payment is configured.
+- Privacy and Terms are draft notices for that actual behavior. Review and update them before activating any public contact channel.
+
+## Structure
+
+```
+qovanta-static-site/
+  public/
+    index.html
+    services/index.html
+    portfolio/index.html
+    about/index.html
+    contact/index.html
+    privacy/index.html
+    terms/index.html
+    assets/{site.css,site.js,logo-mark.svg,favicon.svg}
+    demos/{salon,real-estate,interiors,restaurants,consultants}/
+    downloads/qovanta-salon-brochure.pdf
+    robots.txt
+    404.html
+  scripts/generate_site.py
+  scripts/validate_site.py
+  scripts/test_contact.js
+  docs/{SALON_ASSET_CREDITS.json,PORTFOLIO_ASSET_CREDITS.json,PORTFOLIO_README.md,QA.md}
+  vercel.json
+  README.md
+```
+
+Open `public/index.html` in a browser to review the static content. Relative page and asset links work offline; external source/LinkedIn links require connectivity. For a local web-server preview, run `python -m http.server 8000 --directory public` and open `http://localhost:8000`. No package install, compiler or paid software is required.
+
+The prebuilt HTML is the deliverable. If editing the common navigation, content or portfolio list, update `scripts/generate_site.py` and rerun `python scripts/generate_site.py`; this regenerates the seven main pages only, leaving all demo files untouched. CSS and JavaScript are in `public/assets/`. Re-run `python scripts/validate_site.py` and `node scripts/test_contact.js` (if Node is installed). See `docs/QA.md` for completed and remaining tests.
+
+## Staging → approved production release
+
+1. **GitHub repository**: keep `develop` for ongoing work and `main` for approved stable releases. This repository may be readable by others; commit only shareable website code, approved concept assets, licensing records and deployment documentation. Never commit credentials, customer data, private plans or commercial records.
+2. **Develop**: work on `develop` or a feature branch. Test local navigation, both mobile and desktop layouts, draft forms and demos. Use a private owner-only Sites preview or a password-protected Hostinger staging site if the existing plan permits it. `noindex` and `robots.txt` are crawl controls, not access controls.
+3. **Review**: Amit reviews the private staging URL. Resolve contact, content, consent, legal and hosting dependencies. Confirm any demo is labeled fictional. Do not change the public domain's DNS or the live site in response to an unapproved staging change.
+4. **Release**: merge the approved version into `main`, record a release tag/commit identifier and archive the previous live release. Deploy production only after approval; check HTTPS, routes, contact handling, search controls, domain ownership and authorized content.
+5. **Rollback**: if something fails, restore the last approved complete `public/` release from its archive/commit (or redeploy its hosting version). Do not overwrite unrelated files, domain records or prior content. Verify the rollback before reporting success.
+
+## Hosting instructions (production only after approved launch)
+
+### Hostinger — preferred if an existing eligible website slot is available
+
+- Confirm the current Hostinger plan allows another commercial website, the domain is owned/controlled by Amit, and the chosen web-root is correct.
+- Back up the current document root and preserve any existing production data.
+- Create a password-protected staging site (if supported) or use the owner-private Sites staging preview. Upload the **contents of `public/`**, not the parent project folder, to the staging document root, preserving folders and filenames. Verify `index.html` and all demo/asset paths.
+- When Amit approves the stable release, connect/configure qovanta.online in Hostinger as needed, enable HTTPS, and upload the same approved `public/` contents to the actual production document root. Follow the host's current DNS instructions; DNS and production changes require explicit approval.
+- Keep a previous static release ZIP for rollback. Restore its full public contents if necessary. Avoid deleting or modifying unrelated website files.
+
+### Vercel — only if an eligible commercial plan is available
+
+- The Vercel Hobby plan is restricted to personal, noncommercial use. Qovanta is intended to sell services, even as an individual business; do not rely on Hobby for its commercial website or commercial staging without a plan permitting that use. See [Vercel Fair Use Guidelines](https://vercel.com/docs/limits/fair-use-guidelines) and [Vercel pricing](https://vercel.com/pricing).
+- On an eligible plan, import the authorized GitHub repository, select a static/Other framework, leave build/install commands empty, and set Output Directory to `public` (the supplied `vercel.json` does this). No environment variables are required.
+- Restrict staging access to authorized reviewers. Do not publish or attach production custom domains until the stable version is approved. Redeploy the previously approved version if rollback is needed.
+- No new hosting subscription is assumed or recommended by this package.
+
+## Launch gate — do not publish yet
+
+- Confirm legal seller identity, domain ownership, actual verified business contact information, required address/disclosures, tax/invoicing/payment arrangements, and customer terms. No address or phone number has been invented.
+- Decide whether to keep an enquiry-draft/contact-links workflow or activate a real form. A live form needs the approved contact route, backend if applicable, validation, consent, privacy notice, data retention and handling expectations.
+- Verify logo, copy, scope, brochure pricing and any social links. Add real customer portfolio materials or videos only when supplied/approved; do not imply that the fictional demos are actual client work.
+- Keep private staging access controlled. All review pages use `noindex,nofollow` and robots.txt blocks crawling. After production approval, update robots.txt and page robots/meta/canonical details, and generate a sitemap for the verified actual production hostname. Do not remove those controls merely to preview.
+- Test every page, primary navigation, draft interaction, mobile and desktop layout, demo links, brochure link and loading speed on the target hosting. No automated unsolicited contact is enabled.
+- For real client deployments, replace illustrative stock imagery with authorized business-owned photos where it describes the client’s premises, team or portfolio; preserve license records for any stock used.
+
+## Asset rights and provenance
+
+- Qovanta logo/favicon are original geometric design assets.
+- Salon source/asset metadata is in `docs/SALON_ASSET_CREDITS.json`. All six files are unchanged from the approved photo selection; the local Aurelle index is byte-for-byte the latest approved standalone Qovanta-credited demo.
+- The other four demos' source metadata is in `docs/PORTFOLIO_ASSET_CREDITS.json` and readme. Stock photos are from Pexels and use the [Pexels License](https://www.pexels.com/license/). Do not claim depicted premises, people, products or brands are actual clients or endorse services.
+- LinkedIn link is to Amit's provided profile; no contact messaging or tracking is sent by this site.

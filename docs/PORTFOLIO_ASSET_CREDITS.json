@@ -1,0 +1,123 @@
+[
+  {
+    "path": "demos/real-estate/assets/hero.webp",
+    "photographer": "Alexander F Ungerer",
+    "source": "https://www.pexels.com/photo/modern-apartment-building-with-lush-garden-28463539/",
+    "license": "https://www.pexels.com/license/",
+    "size": 255368,
+    "dimensions": [
+      1500,
+      1000
+    ]
+  },
+  {
+    "path": "demos/real-estate/assets/villa.webp",
+    "photographer": "Alexander F Ungerer",
+    "source": "https://www.pexels.com/photo/photo-of-the-exterior-of-a-modern-house-with-a-swimming-pool-20702842/",
+    "license": "https://www.pexels.com/license/",
+    "size": 181880,
+    "dimensions": [
+      1500,
+      1125
+    ]
+  },
+  {
+    "path": "demos/real-estate/assets/office.webp",
+    "photographer": "Eyüp Can Çağlar",
+    "source": "https://www.pexels.com/photo/clean-windows-of-a-modern-office-building-23228922/",
+    "license": "https://www.pexels.com/license/",
+    "size": 55818,
+    "dimensions": [
+      704,
+      1250
+    ]
+  },
+  {
+    "path": "demos/interiors/assets/hero.webp",
+    "photographer": "Max Vakhtbovych",
+    "source": "https://www.pexels.com/photo/luxury-living-room-interior-design-7546321/",
+    "license": "https://www.pexels.com/license/",
+    "size": 126044,
+    "dimensions": [
+      1500,
+      1001
+    ]
+  },
+  {
+    "path": "demos/interiors/assets/kitchen.webp",
+    "photographer": "Max Vakhtbovych",
+    "source": "https://www.pexels.com/photo/contemporary-kitchen-with-beige-interior-and-round-shaped-table-7166565/",
+    "license": "https://www.pexels.com/license/",
+    "size": 87722,
+    "dimensions": [
+      1500,
+      1001
+    ]
+  },
+  {
+    "path": "demos/interiors/assets/bedroom.webp",
+    "photographer": "PNW Production",
+    "source": "https://www.pexels.com/photo/interior-design-of-a-white-bedroom-8251698/",
+    "license": "https://www.pexels.com/license/",
+    "size": 27904,
+    "dimensions": [
+      877,
+      1250
+    ]
+  },
+  {
+    "path": "demos/restaurants/assets/hero.webp",
+    "photographer": "Valeria Boltneva",
+    "source": "https://www.pexels.com/photo/delicious-indian-cuisine-platter-with-variety-dishes-32083371/",
+    "license": "https://www.pexels.com/license/",
+    "size": 133454,
+    "dimensions": [
+      834,
+      1250
+    ]
+  },
+  {
+    "path": "demos/restaurants/assets/paneer.webp",
+    "photographer": "Kunal Lakhotia",
+    "source": "https://www.pexels.com/photo/delicious-herb-crusted-paneer-tikka-on-plate-29173105/",
+    "license": "https://www.pexels.com/license/",
+    "size": 96016,
+    "dimensions": [
+      1500,
+      1000
+    ]
+  },
+  {
+    "path": "demos/restaurants/assets/biryani.webp",
+    "photographer": "Anil Sharma",
+    "source": "https://www.pexels.com/photo/traditional-indian-biryani-with-assorted-spices-30748997/",
+    "license": "https://www.pexels.com/license/",
+    "size": 330860,
+    "dimensions": [
+      1500,
+      1000
+    ]
+  },
+  {
+    "path": "demos/restaurants/assets/curry.webp",
+    "photographer": "Alberta Studios",
+    "source": "https://www.pexels.com/photo/a-bowl-of-curry-on-a-wooden-surface-10445627/",
+    "license": "https://www.pexels.com/license/",
+    "size": 296750,
+    "dimensions": [
+      1500,
+      1232
+    ]
+  },
+  {
+    "path": "demos/consultants/assets/hero.webp",
+    "photographer": "Pavel Danilyuk",
+    "source": "https://www.pexels.com/photo/people-having-a-business-meeting-6340631/",
+    "license": "https://www.pexels.com/license/",
+    "size": 64960,
+    "dimensions": [
+      834,
+      1250
+    ]
+  }
+]
