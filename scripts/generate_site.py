@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Generate Qovanta's static marketing pages. Does not modify portfolio demo files.
-All local links are relative, so the output works both on a static host and in
-a file preview. The public directory is the deployable website.
+Local routes are explicit root-relative paths, avoiding URL-normalization ambiguity on static hosts. Serve the public directory at the document root.
 """
 from pathlib import Path
 from html import escape
-import os
 
 ROOT = Path(__file__).resolve().parents[1]
 PUB = ROOT / "public"
@@ -27,9 +25,10 @@ DEMO_DATA=[
  {"slug":"interiors", "industry":"Interior designers", "concept":"Interior design concept", "description":"An inspirational project portfolio with service information and a structured design enquiry.", "future":"Project galleries, design services and consultation requests."},
  {"slug":"restaurants", "industry":"Restaurants & food chains", "concept":"Restaurant concept", "description":"A menu-led dining website with location information and a reservation or enquiry concept.", "future":"Menus, locations and reservation enquiries."},
  {"slug":"consultants", "industry":"Consultants & professional services", "concept":"Professional services concept", "description":"A concise professional-services site with offerings, credibility content and an enquiry experience.", "future":"Clear service offerings, credentials and consultation requests."},
- {"slug":"fitness", "industry":"Gyms & fitness studios", "concept":"Fitness studio concept", "description":"Programs, class schedules and membership enquiries.", "future":"A future concept for gyms and wellness studios."},
- {"slug":"home-services", "industry":"Home & commercial services", "concept":"Local service business concept", "description":"Service areas, job enquiries and quote requests.", "future":"A future concept for service-led small businesses."},
- {"slug":"financial", "industry":"Financial services technology", "concept":"Business operations concept", "description":"Credential-led professional websites and operational software, subject to the customer's compliance review. No investment or insurance advice.", "future":"Technology-only concept for regulated business owners."}
+ {"slug":"fitness", "industry":"Gyms & fitness studios", "concept":"Fitness studio concept", "description":"Program discovery, class schedules and membership enquiry drafts."},
+ {"slug":"home-services", "industry":"Home & commercial services", "concept":"Local service business concept", "description":"Service information, job enquiries and structured quote requests."},
+ {"slug":"financial-services", "industry":"Financial services technology", "concept":"Financial professional concept", "description":"A technology-only professional-services website with consultation enquiry. No regulated advice or product recommendation."},
+ {"slug":"wellness", "industry":"Clinics & wellness practices", "concept":"Wellness practice concept", "description":"A service-and-appointment information website concept. No medical claims, diagnosis or treatment."}
 ]
 SERVICES=[
  {"id":"websites","icon":"web","title":"Professional websites","summary":"Mobile-first websites that make your business understandable, credible and easy to contact.","body":"Build a digital storefront around your actual services, identity, and customers' needs. Start with a focused site and expand when there is a clear reason.","deliverables":["Responsive service pages, gallery and clear enquiry/contact paths","Owner-approved brand wording, photographs and business details","Basic search-friendly structure, page titles and descriptions","A private design review, agreed revisions and source handover"]},
@@ -39,8 +38,8 @@ SERVICES=[
 ]
 
 def rel(key, dest):
-    current=PUB/PAGES[key][0]
-    return os.path.relpath(PUB/dest, current.parent).replace(os.sep,"/")
+    """Hostname-root path; never depend on the current clean/trailing-slash URL."""
+    return "/" + str(dest).lstrip("/")
 
 def pageurl(key, dest):
     return rel(key,PAGES[dest][0])
@@ -108,23 +107,17 @@ def cta(key,tag="Start with one useful step",title="Let’s plan a digital solut
 
 def card(key,d,featured=False):
     demo=PUB/"demos"/d["slug"]/"index.html"
-    exists=demo.is_file()
     cover_path=PUB/"demos"/d["slug"]/"assets"/"hero.webp"
-    if exists and cover_path.is_file():
-        cover=f'<div class="cover"><img src="{rel(key,str(cover_path.relative_to(PUB)))}" alt="Stock image used in the {e(d["industry"])} fictional website concept" loading="lazy" width="600" height="400"><span class="cover-badge">Working concept demo</span></div>'
-    else:
-        cover=f'<div class="cover"><div class="future-cover"><span class="eyebrow">Concept roadmap</span><strong>{e(d["industry"])}</strong><span>{e(d["future"])}</span></div></div>'
-    tag="Available concept · not client work" if exists else "Planned concept"
-    desc=d["description"] if exists else d["future"]
-    if exists:
-        action=f'<div class="card-actions"><a class="button primary" href="{rel(key,str(demo.relative_to(PUB)))}" target="_blank" rel="noopener noreferrer" aria-label="Open {e(d["industry"])} concept demo in a new tab">Open concept demo</a>'
-        brochure=PUB/"downloads"/"qovanta-salon-brochure.pdf"
-        if d["slug"]=="salon" and brochure.is_file():
-            action+=f'<a class="inline-link" href="{rel(key,str(brochure.relative_to(PUB)))}" target="_blank" rel="noopener noreferrer">Salon offer PDF</a>'
-        action+="</div>"
-    else: action='<div class="card-status">Demo not yet available.</div>'
-    cls='portfolio-card featured' if featured else 'portfolio-card'
-    return f'<article class="{cls}">{cover}<div class="card-copy"><div class="tag">{tag}</div><h3>{e(d["industry"])}</h3><p>{e(desc)}</p>{action}</div></article>'
+    if not demo.is_file() or not cover_path.is_file():
+        raise RuntimeError("A complete demo and real cover image are required: "+d["slug"])
+    url=rel(key,str(demo.relative_to(PUB)))
+    photo=rel(key,str(cover_path.relative_to(PUB)))
+    return f'<article class="portfolio-card"><a class="tile-link" data-industry-demo="{e(d["slug"])}" href="{url}" aria-label="Open {e(d["industry"])} sample website"><div class="cover"><img src="{photo}" alt="Stock image from the {e(d["industry"])} fictional website concept" loading="lazy" width="600" height="400"><span class="cover-badge">Working concept</span></div><div class="card-copy"><div class="tag">Fictional design concept</div><h3>{e(d["industry"])}</h3><p>{e(d["description"])}</p><span class="tile-cta">Open sample website</span></div></a></article>'
+
+def industry_grid(key, heading="Explore all nine industries.", intro="Choose any tile to open its own working sample website in this tab. Every concept uses illustrative data, not claimed client work.", section_class="section light"):
+    cards="".join(card(key,d) for d in DEMO_DATA)
+    pdf=rel(key,"downloads/qovanta-salon-brochure.pdf")
+    return f'<section class="{e(section_class)}" id="industry-demos"><div class="container"><div class="section-head"><div><span class="eyebrow">Industry website portfolio</span><h2>{e(heading)}</h2></div><p>{e(intro)}</p></div><div class="cards-grid industry-grid">{cards}</div><div class="portfolio-note"><a class="inline-link" href="/demos/salon/index.html">Open the featured salon campaign demo</a><span> · </span><a class="inline-link" href="{pdf}" target="_blank" rel="noopener noreferrer">View salon offer PDF</a></div></div></section>'
 
 def service_card(key,d):
     return f'''<article class="service-card">{icon(d["icon"])}<div><h3>{e(d["title"])}</h3><p>{e(d["summary"])}</p><a class="inline-link" href="{pageurl(key,"services")}#{d["id"]}">Explore service</a></div></article>'''
@@ -136,19 +129,18 @@ def home():
     if not demo.is_file() or not hero.is_file(): raise RuntimeError("Latest salon demo and hero photograph are required for the homepage")
     hero_img=rel(key,str(hero.relative_to(PUB)))
     demo_url=rel(key,str(demo.relative_to(PUB)))
-    featured=[d for d in DEMO_DATA if (PUB/"demos"/d["slug"]/"index.html").is_file()][:3]
     content=f'''
 <section class="hero"><div class="container hero-grid"><div class="hero-copy">
 <span class="eyebrow">Digital services for independent &amp; growing businesses</span>
 <h1>A stronger online presence. A simpler business.</h1>
 <p>Professional websites, practical search visibility and useful automation. Designed around the way your business actually works.</p>
-<div class="hero-actions">{button(key,"portfolio","Explore concept websites")}{button(key,"contact","Discuss your requirements","secondary")}</div>
+<div class="hero-actions"><a class="button primary" href="#industry-demos">Explore nine concept websites</a>{button(key,"contact","Discuss your requirements","secondary")}</div>
 <p class="hero-meta">An independent service by Amit Chakraborty, drawing on 25 years of IT experience.</p>
 </div><div class="hero-board">
 <span class="eyebrow">Design spotlight · Beauty &amp; wellness</span>
 <div class="hero-browser"><div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-label">Aurelle House — illustrative layout</span></div>
 <div class="browser-screen"><div class="browser-copy"><span class="browser-brand">AURELLE HOUSE</span><strong>Beauty is personal.</strong><span>Request an appointment</span></div><img class="browser-image" src="{hero_img}" alt="Licensed stock photograph of a modern salon with illuminated mirrors and product shelves" width="620" height="520"></div></div>
-<div class="hero-caption"><div><strong>A salon website concept</strong><br><span>Actual working demo · fictional identity, stock photos</span></div><a href="{demo_url}" target="_blank" rel="noopener noreferrer">Open full demo</a></div>
+<div class="hero-caption"><div><strong>A salon website concept</strong><br><span>Actual working demo · fictional identity, stock photos</span></div><a href="{demo_url}">Open full salon demo</a></div>
 <div class="board-footer"><span><strong>Mobile-first</strong> Clear browsing experience</span><span><strong>Service-led</strong> Enquiry and location information</span></div>
 </div></div></section>
 <section class="proof-strip" aria-label="Our approach"><div class="container proof-grid">
@@ -157,10 +149,7 @@ def home():
 <div class="proof"><strong>Be easier to contact</strong><p>Practical enquiry routes and approved workflows.</p></div></div></section>
 <section class="section"><div class="container"><div class="section-head"><div><span class="eyebrow">Services</span><h2>Build what helps you move forward.</h2></div><p>Start with one useful improvement. Combine services when your business has a clear reason to do so.</p></div>
 <div class="service-grid">{''.join(service_card(key,d) for d in SERVICES)}</div></div></section>
-<section class="section light"><div class="container"><div class="section-head"><div><span class="eyebrow">Portfolio</span><h2>See the approach in action.</h2></div><p>Explore working fictional concepts built around familiar business needs. No concept is presented as a real client project or business result.</p></div>
-<div class="cards-grid">{''.join(card(key,d,True) for d in featured)}</div>
-<div style="margin-top:24px">{button(key,"portfolio","See all industry concepts","secondary")}</div>
-</div></section>
+{industry_grid(key)}
 <section class="section"><div class="container founder-panel"><div class="founder-mark" aria-label="Amit Chakraborty, independent technology practitioner"><span aria-hidden="true">AC.</span><div><strong>Amit Chakraborty</strong><p>Independent technology and digital-services practitioner</p></div></div>
 <div class="body-copy"><span class="eyebrow">Meet the person behind Qovanta</span><h2>Technology experience, applied to practical needs.</h2><p>25 years of IT experience spanning enterprise technology, AI, analytics and program leadership. Qovanta brings that experience to digital projects sized for small and medium businesses.</p><p>One point of contact, a clear scope, and a reviewable concept before you commit.</p><a class="inline-link" href="{pageurl(key,"about")}">About Amit and Qovanta</a></div></div></section>
 <section class="section white compact"><div class="container"><div class="section-head"><div><span class="eyebrow">A clear delivery process</span><h2>Review before you commit.</h2></div><p>We agree needs and scope first, then review the design and handover.</p></div>
@@ -177,7 +166,8 @@ def services():
         if d["id"]=="automation": extra='<p>No unsolicited bulk messaging, invented business data, or automated decisions without the agreed safeguards.</p>'
         sections.append(f'<article class="service-detail" id="{d["id"]}"><div>{icon(d["icon"])}<h3>{e(d["title"])}</h3><p>{e(d["summary"])}</p></div><div><p>{e(d["body"])}</p>{extra}<h4 style="margin:17px 0 9px">Typical agreed scope</h4><ul>{"".join(f"<li>{e(x)}</li>" for x in d["deliverables"])}</ul></div></article>')
     content=page_hero(key,"Services","Practical digital solutions at the right scale.","From getting online to improving how your business handles enquiries, Qovanta focuses on small, clearly defined projects with transparent delivery.")+f'''
-<section class="section compact"><div class="container">{''.join(sections)}</div></section>
+<section class="section compact"><div class="container"><p style="margin-bottom:20px"><a class="inline-link" href="#industry-demos">Browse nine working sample websites</a></p>{''.join(sections)}</div></section>
+{industry_grid(key)}
 <section class="section light"><div class="container"><div class="section-head"><div><span class="eyebrow">Project choices</span><h2>What is included?</h2></div><p>Every project begins with an agreed scope, not a generic bundle.</p></div><div class="feature-list">
 <div class="feature"><h3>Clear quotation</h3><p>Specify deliverables, client inputs, revision limits, payment milestones and acceptance criteria before work.</p></div>
 <div class="feature"><h3>Owner-controlled assets</h3><p>Use your authorized domain, business profile, photographs and contact information. Access and handover are agreed.</p></div>
@@ -187,11 +177,7 @@ def services():
 
 def portfolio():
     key="portfolio"
-    working=[d for d in DEMO_DATA if (PUB/"demos"/d["slug"]/"index.html").is_file()]
-    planned=[d for d in DEMO_DATA if d not in working]
-    content=page_hero(key,"Portfolio","Ideas you can actually explore.","These are fictional website concepts, built to demonstrate useful layouts and features. They are not claimed client projects, customer testimonials or performance results.")+f'''<section class="section compact"><div class="container"><div class="section-head"><div><span class="eyebrow">Available now</span><h2>Working industry demos.</h2></div><p>Open a demo in a separate tab. Each uses illustrative data and any stock imagery is identified; no demo sends a request to a real business.</p></div><div class="cards-grid">{''.join(card(key,d,True) for d in working)}</div>'''
-    if planned: content+=f'''<div class="section-head" style="margin-top:48px"><div><span class="eyebrow">Roadmap</span><h2>Additional industry concepts.</h2></div><p>Future concepts appear here without a demo button until a working preview exists.</p></div><div class="cards-grid">{''.join(card(key,d) for d in planned)}</div>'''
-    content+='</div></section>'+cta(key,"Make it yours","Like the direction? Let’s discuss your own version.","We customize the concept using your name, approved photos, services and verified business information. No two businesses need exactly the same site.")
+    content=page_hero(key,"Portfolio","Nine ideas you can actually explore.","Every tile opens a different fictional industry website, built to demonstrate useful layouts and features. These are not claimed client projects or performance results.")+industry_grid(key,"Nine working industry demos.","Open any tile in this tab. Use Qovanta Home, Services or All industry demos to return from a sample website.","section compact")+cta(key,"Make it yours","Like the direction? Let’s discuss your own version.","We customize the concept using your name, approved photos, services and verified business information. No two businesses need exactly the same site.")
     return render(key,content)
 
 def about():

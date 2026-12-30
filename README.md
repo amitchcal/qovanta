@@ -5,8 +5,8 @@
 ## What is included
 
 - Seven core pages: Home, Services, Portfolio, About, Contact, Privacy and Terms.
-- Five functional fictional concept demos: salon (Aurelle House, latest full-photo version with Editorial Ivory, Soft Rose and Light Mauve), real estate, interiors, restaurants and consultants.
-- Three additional industry tiles marked as planned, without dead demo links.
+- Nine functional fictional concept demos: salon (Aurelle House, latest full-photo version with Editorial Ivory, Soft Rose and Light Mauve), real estate, interiors, restaurants, consultants, fitness, home and commercial services, financial services technology, and clinics/wellness.
+- All nine tiles appear on Home, Services, and Portfolio as a symmetrical desktop 3×3 grid (2 columns at tablet width, 1 on mobile). Each entire tile opens its own sample website in the same tab, with an explicit root-relative URL.
 - Original Qovanta logo mark, favicon, shared responsive CSS and lightweight navigation/enquiry-draft script.
 - Qovanta salon brochure available at `public/downloads/qovanta-salon-brochure.pdf`.
 - Local compressed stock images and source/credit manifests in `docs/`. Appearance in a concept is not client work or endorsement.
@@ -26,21 +26,25 @@ qovanta-static-site/
     privacy/index.html
     terms/index.html
     assets/{site.css,site.js,logo-mark.svg,favicon.svg}
-    demos/{salon,real-estate,interiors,restaurants,consultants}/
+    demos/{salon,real-estate,interiors,restaurants,consultants,fitness,home-services,financial-services,wellness}/
     downloads/qovanta-salon-brochure.pdf
     robots.txt
     404.html
   scripts/generate_site.py
   scripts/validate_site.py
   scripts/test_contact.js
-  docs/{SALON_ASSET_CREDITS.json,PORTFOLIO_ASSET_CREDITS.json,PORTFOLIO_README.md,QA.md}
+  scripts/normalize_demo_navigation.py
+  scripts/test_routes.py
+  docs/{SALON_ASSET_CREDITS.json,PORTFOLIO_ASSET_CREDITS.json,NEW_DEMO_ASSET_CREDITS.json,PORTFOLIO_README.md,QA.md}
   vercel.json
   README.md
 ```
 
-Open `public/index.html` in a browser to review the static content. Relative page and asset links work offline; external source/LinkedIn links require connectivity. For a local web-server preview, run `python -m http.server 8000 --directory public` and open `http://localhost:8000`. No package install, compiler or paid software is required.
+Serve the contents of `public/` as the website document root. For local review, run `python -m http.server 8000 --directory public` and open `http://localhost:8000`. The site deliberately uses explicit root-relative routes such as `/demos/real-estate/index.html` rather than depending on folder aliases or trailing slashes; avoid direct file:// opening. No package install, compiler or paid software is required.
 
-The prebuilt HTML is the deliverable. If editing the common navigation, content or portfolio list, update `scripts/generate_site.py` and rerun `python scripts/generate_site.py`; this regenerates the seven main pages only, leaving all demo files untouched. CSS and JavaScript are in `public/assets/`. Re-run `python scripts/validate_site.py` and `node scripts/test_contact.js` (if Node is installed). See `docs/QA.md` for completed and remaining tests.
+**Salon campaign entry:** append `/demos/salon/index.html` to the approved staging or production hostname. This opens the full Aurelle House salon concept directly, not the general Qovanta home page. The top Qovanta navigation on all demos offers Home, Services, and All industry demos; the salon additionally links the brochure. The actual production homepage remains `/index.html`.
+
+The prebuilt HTML is the deliverable. If editing the common navigation, content or portfolio list, update `scripts/generate_site.py` and rerun `python scripts/generate_site.py`; this regenerates the seven main pages only, leaving all demo files untouched. CSS and JavaScript are in `public/assets/`. Before publishing a demo change, run `python scripts/normalize_demo_navigation.py` to keep common navigation and local asset paths normalized, then `python scripts/generate_site.py`, `python scripts/validate_site.py`, `python scripts/test_routes.py` and `node scripts/test_contact.js` (if Node is installed). See `docs/QA.md` for completed and remaining tests.
 
 ## Staging → approved production release
 
@@ -79,6 +83,6 @@ The prebuilt HTML is the deliverable. If editing the common navigation, content 
 ## Asset rights and provenance
 
 - Qovanta logo/favicon are original geometric design assets.
-- Salon source/asset metadata is in `docs/SALON_ASSET_CREDITS.json`. All six files are unchanged from the approved photo selection; the local Aurelle index is byte-for-byte the latest approved standalone Qovanta-credited demo.
-- The other four demos' source metadata is in `docs/PORTFOLIO_ASSET_CREDITS.json` and readme. Stock photos are from Pexels and use the [Pexels License](https://www.pexels.com/license/). Do not claim depicted premises, people, products or brands are actual clients or endorse services.
+- Salon source/asset metadata is in `docs/SALON_ASSET_CREDITS.json`. All six files are unchanged from the approved photo selection; the Aurelle media, theme definitions, service menu and draft interaction are preserved. The current index adds Qovanta cross-navigation and root-relative local asset paths.
+- The eight additional demos' source metadata is in `docs/PORTFOLIO_ASSET_CREDITS.json` and `docs/NEW_DEMO_ASSET_CREDITS.json`. Stock photos are from Pexels and use the [Pexels License](https://www.pexels.com/license/). Do not claim depicted premises, people, products or brands are actual clients or endorse services.
 - LinkedIn link is to Amit's provided profile; no contact messaging or tracking is sent by this site.

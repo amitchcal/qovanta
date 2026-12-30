@@ -53,7 +53,7 @@ for p in PUB.rglob("*.js"):
  if shutil.which("node"):
   q=subprocess.run(["node","--check",str(p)],capture_output=True,text=True);js_count+=1
   if q.returncode:errors.append(f"{p.relative_to(PUB)} JS: {q.stderr}")
-required=["index.html","services/index.html","portfolio/index.html","about/index.html","contact/index.html","privacy/index.html","terms/index.html","demos/salon/index.html","demos/real-estate/index.html","demos/interiors/index.html","demos/restaurants/index.html","demos/consultants/index.html","downloads/qovanta-salon-brochure.pdf","assets/logo-mark.svg","assets/favicon.svg"]
+required=["index.html","services/index.html","portfolio/index.html","about/index.html","contact/index.html","privacy/index.html","terms/index.html","demos/salon/index.html","demos/real-estate/index.html","demos/interiors/index.html","demos/restaurants/index.html","demos/consultants/index.html","demos/fitness/index.html","demos/home-services/index.html","demos/financial-services/index.html","demos/wellness/index.html","downloads/qovanta-salon-brochure.pdf","assets/logo-mark.svg","assets/favicon.svg"]
 for f in required:
  if not (PUB/f).is_file():errors.append("missing required "+f)
 contact=(PUB/"contact/index.html").read_text()
@@ -65,4 +65,4 @@ print(f"Checked {len(pages)} HTML pages, {refs_count} local references, {js_coun
 if errors:
  for error in errors:print("FAIL",error)
  raise SystemExit(1)
-print("PASS: required pages, all relative assets/links/anchors, alt text, JS syntax and contact draft guards.")
+print("PASS: required pages, all local assets/links/anchors, alt text, JS syntax and contact draft guards.")

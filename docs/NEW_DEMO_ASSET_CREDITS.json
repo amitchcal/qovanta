@@ -1,0 +1,30 @@
+[
+  {
+    "file": "demos/fitness/assets/hero.webp",
+    "photo": "https://www.pexels.com/photo/33879987/",
+    "photographer": "Ollie Craig",
+    "license": "https://www.pexels.com/license/",
+    "note": "Illustrative stock, not actual business staff or clients."
+  },
+  {
+    "file": "demos/home-services/assets/hero.webp",
+    "photo": "https://www.pexels.com/photo/5767926/",
+    "photographer": "Ksenia Chernaya",
+    "license": "https://www.pexels.com/license/",
+    "note": "Illustrative stock, not actual business staff or clients."
+  },
+  {
+    "file": "demos/financial-services/assets/hero.webp",
+    "photo": "https://www.pexels.com/photo/36729962/",
+    "photographer": "Vitaly Gariev",
+    "license": "https://www.pexels.com/license/",
+    "note": "Illustrative stock, not actual business staff or clients."
+  },
+  {
+    "file": "demos/wellness/assets/hero.webp",
+    "photo": "https://www.pexels.com/photo/5793687/",
+    "photographer": "Yan Krukau",
+    "license": "https://www.pexels.com/license/",
+    "note": "Illustrative stock, not actual business staff or clients."
+  }
+]
