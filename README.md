@@ -86,3 +86,9 @@ The prebuilt HTML is the deliverable. If editing the common navigation, content 
 - Salon source/asset metadata is in `docs/SALON_ASSET_CREDITS.json`. All six files are unchanged from the approved photo selection; the Aurelle media, theme definitions, service menu and draft interaction are preserved. The current index adds Qovanta cross-navigation and root-relative local asset paths.
 - The eight additional demos' source metadata is in `docs/PORTFOLIO_ASSET_CREDITS.json` and `docs/NEW_DEMO_ASSET_CREDITS.json`. Stock photos are from Pexels and use the [Pexels License](https://www.pexels.com/license/). Do not claim depicted premises, people, products or brands are actual clients or endorse services.
 - LinkedIn link is to Amit's provided profile; no contact messaging or tracking is sent by this site.
+
+### Interactive review controls
+
+All nine fictional demos now include a top Website/Mobile switch. The mobile option opens the actual same-origin responsive page in a phone-width frame, not a zoomed screenshot. Closing the frame returns to the full website. Salon, interior and property concepts have three top palette buttons; the selected design updates the actual CSS theme and carries into the mobile view. These preview-only controls should be removed from a commissioned client site's launch build. The custom software portfolio at /software/index.html documents example workflow scopes; approved video files have not yet been provided.
+
+Validation: python scripts/validate_site.py, python scripts/test_routes.py, node scripts/test_contact.js, node scripts/test_demo_preview.js. The last two test JavaScript behavior through mock DOMs, not a real browser.
