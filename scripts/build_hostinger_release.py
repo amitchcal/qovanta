@@ -7,12 +7,14 @@ Use original supplied ZIPs privately, never commit ZIPs, MP4s or deploy artifact
 import argparse, hashlib, json, re, shutil, stat, subprocess, tempfile, zipfile
 from pathlib import Path, PurePosixPath
 from concurrent.futures import ThreadPoolExecutor
+from qovanta_contacts import apply_contacts
 
 SOURCE=Path(__file__).resolve().parents[1]
 SLUGS={'Consulting':'consultants','Financial-advisor':'financial-services','Interior-decoration':'interiors','Medicine':'medicine','Restaurant':'restaurants','Salon':'salon','Gym':'fitness','Home-and-commercial-services':'home-services','Real-estate':'real-estate','Wellness-clinic':'wellness'}
 LINKEDIN='https://linkedin.com/in/amitchcal'
 COMMON={
 'Private review • Planned domain: qovanta.online • Contact channels pending verification':'Independent digital services • Illustrative concepts • No online transactions',
+'Private review • Planned domain: qovanta.online • Approved business contact details':'Independent digital services • Illustrative concepts • No online transactions',
 'Privacy notice (draft)':'Privacy notice','Terms of use (draft)':'Terms of use',
 'Verified email and WhatsApp will be connected before public launch.':'Contact Amit via the LinkedIn profile above. No online enquiry is submitted here.',
 'Qovanta • planned domain qovanta.online (not connected)':'Qovanta • qovanta.online',
@@ -33,6 +35,7 @@ PRIVACY={
 'The planned domain is qovanta.online. No verified public contact address or permanent business contact channel is configured in this preview.':'The website is qovanta.online. Contact Amit through the LinkedIn profile linked on the contact page.',
 'Permanent contact details are pending. Review this document alongside the actual site and service arrangements before its public launch.':'Use the LinkedIn link on the contact page for questions about this site or your information. If you send a message there, LinkedIn and the recipient will process it independently of this website.',
 'Read the draft terms of use':'Read the terms of use',
+'The planned domain is qovanta.online. Public business contact:':'The website is qovanta.online. Public business contact:',
 'Before any public contact channel is enabled':'Before any website submission feature is enabled',
 }
 TERMS={
@@ -114,6 +117,7 @@ def main():
    assert (out/u.lstrip('/')).exists() and (out/p.lstrip('/')).exists()
    item.update(approved=True,url=u,poster=p)
  manifest_path.write_text('// Customer-facing illustrative UI concept recordings; same-origin static media.\nwindow.QOVANTA_SOFTWARE_MEDIA = '+json.dumps(m,indent=2)+';\n')
+ apply_contacts(out)
  a.metadata.write_text(json.dumps(metadata,indent=2))
  print('Built 20 same-origin, lossless remux playback assets and 10 qualified brochures. No private source archive was copied.')
 if __name__=='__main__':main()
