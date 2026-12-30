@@ -116,19 +116,13 @@ def card(key,d,featured=False):
 
 def industry_grid(key, heading="Explore all nine industries.", intro="Choose any tile to open its own working sample website in this tab. Every concept uses illustrative data, not claimed client work.", section_class="section light"):
     cards="".join(card(key,d) for d in DEMO_DATA)
-    pdf=rel(key,"downloads/qovanta-salon-brochure.pdf")
-    return f'<section class="{e(section_class)}" id="industry-demos"><div class="container"><div class="section-head"><div><span class="eyebrow">Industry website portfolio</span><h2>{e(heading)}</h2></div><p>{e(intro)}</p></div><div class="cards-grid industry-grid">{cards}</div><div class="portfolio-note"><a class="inline-link" href="/demos/salon/index.html">Open the featured salon campaign demo</a><span> · </span><a class="inline-link" href="{pdf}" target="_blank" rel="noopener noreferrer">View salon offer PDF</a></div></div></section>'
+    return f'<section class="{e(section_class)}" id="industry-demos"><div class="container"><div class="section-head"><div><span class="eyebrow">Industry website portfolio</span><h2>{e(heading)}</h2></div><p>{e(intro)}</p></div><div class="cards-grid industry-grid">{cards}</div></div></section>'
 
 def service_card(key,d):
     return f'''<article class="service-card">{icon(d["icon"])}<div><h3>{e(d["title"])}</h3><p>{e(d["summary"])}</p><a class="inline-link" href="{pageurl(key,"services")}#{d["id"]}">Explore service</a></div></article>'''
 
 def home():
     key="home"
-    demo=PUB/"demos"/"salon"/"index.html"
-    hero=PUB/"demos"/"salon"/"assets"/"hero.webp"
-    if not demo.is_file() or not hero.is_file(): raise RuntimeError("Latest salon demo and hero photograph are required for the homepage")
-    hero_img=rel(key,str(hero.relative_to(PUB)))
-    demo_url=rel(key,str(demo.relative_to(PUB)))
     content=f'''
 <section class="hero"><div class="container hero-grid"><div class="hero-copy">
 <span class="eyebrow">Digital services for independent &amp; growing businesses</span>
@@ -137,10 +131,15 @@ def home():
 <div class="hero-actions"><a class="button primary" href="#industry-demos">Explore nine concept websites</a>{button(key,"contact","Discuss your requirements","secondary")}</div>
 <p class="hero-meta">An independent service by Amit Chakraborty, drawing on 25 years of IT experience.</p>
 </div><div class="hero-board">
-<span class="eyebrow">Design spotlight · Beauty &amp; wellness</span>
-<div class="hero-browser"><div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-label">Aurelle House — illustrative layout</span></div>
-<div class="browser-screen"><div class="browser-copy"><span class="browser-brand">AURELLE HOUSE</span><strong>Beauty is personal.</strong><span>Request an appointment</span></div><img class="browser-image" src="{hero_img}" alt="Licensed stock photograph of a modern salon with illuminated mirrors and product shelves" width="620" height="520"></div></div>
-<div class="hero-caption"><div><strong>A salon website concept</strong><br><span>Actual working demo · fictional identity, stock photos</span></div><a href="{demo_url}">Open full salon demo</a></div>
+<span class="eyebrow">Digital concepts across industries</span>
+<div class="hero-browser"><div class="browser-bar"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-label">A selection of our illustrative website concepts</span></div>
+<div class="hero-mosaic" aria-label="Four example industries">
+<figure><img src="/demos/real-estate/assets/hero.webp" alt="Modern residential architecture, illustrative stock photograph" width="600" height="400"><figcaption>Real estate</figcaption></figure>
+<figure><img src="/demos/interiors/assets/hero.webp" alt="Thoughtfully designed residential interior, illustrative stock photograph" width="600" height="400"><figcaption>Interior design</figcaption></figure>
+<figure><img src="/demos/restaurants/assets/hero.webp" alt="Restaurant and hospitality concept, illustrative stock photograph" width="600" height="400"><figcaption>Hospitality</figcaption></figure>
+<figure><img src="/demos/consultants/assets/hero.webp" alt="Professional services concept, illustrative stock photograph" width="600" height="400"><figcaption>Professional services</figcaption></figure>
+</div></div>
+<div class="hero-caption"><div><strong>One approach. Many business types.</strong><br><span>Interactive website concepts · fictional identities and stock photos</span></div><a href="#industry-demos">Explore all nine sectors</a></div>
 <div class="board-footer"><span><strong>Mobile-first</strong> Clear browsing experience</span><span><strong>Service-led</strong> Enquiry and location information</span></div>
 </div></div></section>
 <section class="proof-strip" aria-label="Our approach"><div class="container proof-grid">
@@ -150,8 +149,7 @@ def home():
 <section class="section"><div class="container"><div class="section-head"><div><span class="eyebrow">Services</span><h2>Build what helps you move forward.</h2></div><p>Start with one useful improvement. Combine services when your business has a clear reason to do so.</p></div>
 <div class="service-grid">{''.join(service_card(key,d) for d in SERVICES)}</div></div></section>
 {industry_grid(key)}
-<section class="section"><div class="container founder-panel"><div class="founder-mark" aria-label="Amit Chakraborty, independent technology practitioner"><span aria-hidden="true">AC.</span><div><strong>Amit Chakraborty</strong><p>Independent technology and digital-services practitioner</p></div></div>
-<div class="body-copy"><span class="eyebrow">Meet the person behind Qovanta</span><h2>Technology experience, applied to practical needs.</h2><p>25 years of IT experience spanning enterprise technology, AI, analytics and program leadership. Qovanta brings that experience to digital projects sized for small and medium businesses.</p><p>One point of contact, a clear scope, and a reviewable concept before you commit.</p><a class="inline-link" href="{pageurl(key,"about")}">About Amit and Qovanta</a></div></div></section>
+<section class="section compact"><div class="container founder-note"><div><span class="eyebrow">The experience behind Qovanta</span><h2>Technology experience, applied to practical needs.</h2><p>25 years of IT experience spanning enterprise technology, AI, analytics and program leadership. One point of contact, a clear scope and a reviewable concept before you commit.</p></div><div class="founder-links"><a class="inline-link" href="/about/index.html">About Qovanta and Amit</a><a class="inline-link" href="https://linkedin.com/in/amitchcal" target="_blank" rel="noopener noreferrer">View LinkedIn profile</a></div></div></section>
 <section class="section white compact"><div class="container"><div class="section-head"><div><span class="eyebrow">A clear delivery process</span><h2>Review before you commit.</h2></div><p>We agree needs and scope first, then review the design and handover.</p></div>
 <div class="process-grid"><article class="process"><strong>Discover</strong><h3>Define the business need</h3><p>Confirm your audience, services and what customers need to do.</p></article><article class="process"><strong>Design</strong><h3>Review a concept</h3><p>Agree a phased scope, pricing, milestones and content before customization.</p></article><article class="process"><strong>Deliver</strong><h3>Approve and launch</h3><p>Test the finished work, review it privately, and launch only after your approval.</p></article></div></div></section>{cta(key)}'''
     return render(key,content)
@@ -182,7 +180,7 @@ def portfolio():
 
 def about():
     key="about"
-    content=page_hero(key,"About","Independent expertise. Straightforward delivery.","Qovanta is Amit Chakraborty’s independent digital-services brand. It is not presented as a large agency or a separate incorporated business.")+f'''<section class="section compact"><div class="container founder-panel"><div class="founder-mark"><span aria-hidden="true">AC.</span><div><strong>Amit Chakraborty</strong><p>Independent technology and digital-services practitioner</p></div></div><div class="body-copy"><span class="eyebrow">Professional background</span><h2>25 years in IT.</h2><p>Amit brings experience in enterprise technology, artificial intelligence, data analytics, product and program leadership. This background shapes a practical approach to websites, search readiness and business automation.</p><p>The focus is simple: understand the business problem, build an appropriately sized solution, and agree the handover clearly.</p><a class="inline-link" href="https://linkedin.com/in/amitchcal" target="_blank" rel="noopener noreferrer">View Amit’s LinkedIn profile (external)</a></div></div></section>
+    content=page_hero(key,"About","Independent expertise. Straightforward delivery.","Qovanta is Amit Chakraborty’s independent digital-services brand. It is not presented as a large agency or a separate incorporated business.")+f'''<section class="section compact"><div class="container founder-panel"><figure class="founder-figure"><img class="founder-portrait" src="/assets/amit-chakraborty.webp" alt="Portrait of Amit Chakraborty" width="320" height="411" loading="eager"><figcaption>Independent digital-services practitioner</figcaption></figure><div class="body-copy"><span class="eyebrow">Professional background</span><h2>25 years in IT.</h2><p>Amit brings experience in enterprise technology, artificial intelligence, data analytics, product and program leadership. This background shapes a practical approach to websites, search readiness and business automation.</p><p>The focus is simple: understand the business problem, build an appropriately sized solution, and agree the handover clearly.</p><a class="inline-link" href="https://linkedin.com/in/amitchcal" target="_blank" rel="noopener noreferrer">View Amit’s LinkedIn profile (external)</a></div></div></section>
 <section class="section light"><div class="container"><div class="section-head"><div><span class="eyebrow">Working principles</span><h2>Focused, honest and useful.</h2></div><p>We do not claim fictional demos as client work or promise results beyond the agreed technical delivery.</p></div><div class="feature-list"><article class="feature"><h3>Begin with the need</h3><p>Choose an achievable project that addresses a specific business issue.</p></article><article class="feature"><h3>Show the concept</h3><p>Review the design privately before custom implementation.</p></article><article class="feature"><h3>Agree what's included</h3><p>Written scope, reasonable milestones and transparent exclusions.</p></article><article class="feature"><h3>Keep the owner in control</h3><p>Use authorized business assets and give the customer appropriate ownership and handover.</p></article></div></div></section>{cta(key)}'''
     return render(key,content)
 
