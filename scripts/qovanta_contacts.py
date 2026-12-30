@@ -4,6 +4,8 @@ import re
 EMAIL='info@accelsmith.com'
 PHONE1='+91 93303 52283'
 PHONE2='+91 90739 47919'
+ADDRESS='Vividha Enterprise Pvt Ltd, 390 S N Roy Road, Kolkata 700038'
+ADDRESS_HTML='<p class="business-correspondence"><strong>Business correspondence address:</strong> '+ADDRESS+'</p>'
 CHANNELS='<a href="mailto:info@accelsmith.com">info@accelsmith.com</a> · <a href="tel:+919330352283">+91 93303 52283</a> · <a href="tel:+919073947919">+91 90739 47919</a>'
 FOOTER='<p class="business-contact-links">'+CHANNELS+'</p>'
 CARD='<div id="approved-contact-channels"><p><strong>Email:</strong> <a href="mailto:info@accelsmith.com">info@accelsmith.com</a></p><p><strong>Call:</strong> <a href="tel:+919330352283">+91 93303 52283</a><br><a href="tel:+919073947919">+91 90739 47919</a></p><p>Contact Amit directly. This site does not send messages or accept bookings automatically.</p></div>'
@@ -32,6 +34,10 @@ def apply_contacts(root):
   if p.parent.name=='terms':
    s=s.replace('Verified public contact information is pending. No offer, contract or purchase is accepted through this demonstration site. The final production site and any specific commercial agreement must be reviewed before launch.','For enquiries, contact Amit via '+CHANNELS+'. No offer, contract or purchase is accepted through this site. Any service requires a separate written agreement.')
    s=s.replace('Contact Amit via the LinkedIn link on the contact page. No offer, contract or purchase is accepted through this site. Any service requires a separate written agreement.','For enquiries, contact Amit via '+CHANNELS+'. No offer, contract or purchase is accepted through this site. Any service requires a separate written agreement.')
+  if 'business-correspondence' not in s and FOOTER in s:s=s.replace(FOOTER,FOOTER+ADDRESS_HTML)
+  if p.parent.name=='contact' and 'approved-correspondence-address' not in s:s=s.replace('<div id="approved-contact-channels">','<div id="approved-contact-channels"><p id="approved-correspondence-address"><strong>Business correspondence address:</strong> '+ADDRESS+'</p>')
+  if p.parent.name=='privacy':s=s.replace('No postal address is listed.','Business correspondence address: '+ADDRESS+'.').replace('Public business contact: '+CHANNELS+'.</p>','Public business contact: '+CHANNELS+'. Business correspondence address: '+ADDRESS+'.</p>')
+  if p.parent.name=='terms':s=s.replace('No offer, contract or purchase is accepted through this site.','Business correspondence address: '+ADDRESS+'. No offer, contract or purchase is accepted through this site.') if ('Business correspondence address: '+ADDRESS+'. No offer') not in s else s
   p.write_text(s)
 if __name__=='__main__':
  import sys
