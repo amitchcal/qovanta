@@ -9,3 +9,8 @@ __pycache__/
 
 # Video assets are deployed separately after owner approval.
 public/media/software/
+
+# Portal secrets and runtime storage never belong to Git.
+portal/private/config.php
+portal/private/storage/
+qovanta-private/
