@@ -104,3 +104,13 @@ Software services use a white-label design and implementation model: reusable UI
 The twenty software thumbnail images are editorial crops of user-supplied synthetic UI concept recordings. Identifiable-looking screen fields are omitted or obscured. They represent visual design concepts, not functional software, verified customer data, clinical guidance or investment recommendations. All ten sector pairs have recorded concepts and qualified feature brochures. Public media hosting remains gated.
 
 The ten supplied feature brochures are available as PDF copies under public/downloads/software-brochures. Every page has a prominent proposed-concept notice, and originals remain private. Brochures describe intended scope, not live functionality.
+
+### Hostinger public static release
+
+The public repo stays code-only and never includes private ZIPs, original MP4s, authentication data or signed URLs. Assemble a static public_html tree from the two authorized original media ZIPs using FFmpeg/FFprobe and Python:
+
+```sh
+python scripts/build_hostinger_release.py --media-archive /private/AccelSMB-demo-videos.zip --media-archive /private/AccelSMB-demo-videos-new-four.zip --output /private/qovanta-public_html --metadata /private/media-integrity.json
+```
+
+Upload only the generated output tree, not the source checkout or original ZIPs. The script makes metadata-stripped fast-start copies and confirms that encoded video/audio stream hashes remain equal, then enables each same-origin recording in the generated manifest. The customer-facing recording is an illustrative, synthetic dummy UI concept rather than a functioning application. All 10 brochures have the proposed-feature caveat, and all demonstrations retain fictional-business labels. The public homepage and portfolio can be indexed; fictional demo pages are noindex and excluded from crawling. The contact form prepares drafts locally only. LinkedIn is the available contact route until the owner supplies and verifies business email/WhatsApp. Obtain owner approval of notices and confirm Hostinger HTTPS, static routes and MP4 byte ranges (HTTP 206) before outreach. Do not point DNS or upload an archive without the owner's deployment authorization.
