@@ -99,4 +99,4 @@ The code-only build contains ten categories, six provided video pairs and four p
 
 Run `node scripts/test_software_portfolio.js` for availability gating and player-control mock-DOM tests.
 
-Software services use a white-label customization model: reusable workflow foundations can be adapted with the customer’s approved name, logo, colours and agreed requirements. Supplied recordings are AccelSMB product demonstrations, not claimed customer deployments or Qovanta-branded applications.
+Software services use a white-label design and implementation model: reusable UI concepts provide a starting point, and the functioning application is designed and implemented after scope agreement with the customer’s approved name, logo, colours and requirements. Supplied recordings show AccelSMB from Vividha Enterprise UI concepts with synthetic dummy data, not functioning products, customer deployments or Qovanta-branded applications. Public media hosting remains separate from the code repository.

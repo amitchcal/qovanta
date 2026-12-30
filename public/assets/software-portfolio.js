@@ -32,7 +32,7 @@
       button.addEventListener('click',()=>{
         opener=button;
         caption.textContent=card.querySelector('h3').textContent+' · '+(kind==='owner'?'Owner overview':'Detailed walkthrough');
-        playerNote.textContent=item.reviewOnly?'Private review of an original supplied recording. Branding, sample data and public-release clearance remain subject to review.':'Recorded software demonstration. Example data and workflows; availability of individual functions depends on agreed scope.';
+        playerNote.textContent=item.reviewOnly?'Private review of an original AccelSMB from Vividha Enterprise UI concept recording. Screens and visible data are synthetic; this is not a functioning product. Not for public release.':'AccelSMB from Vividha Enterprise recorded UI concept using synthetic data. This is not functioning software. Actual features require scoped implementation.';
         video.src=url;
         const poster=mediaUrl(source.poster);if(poster)video.poster=poster;else video.removeAttribute('poster');
         player.showModal();
@@ -40,7 +40,7 @@
     });
     if(ready===2){
       status.textContent=item.reviewOnly?'Two private review recordings':'Two recordings available';status.dataset.state='ready';
-      note.textContent=item.reviewOnly?'Available to the site owner for review only. Not cleared for public release.':'Choose the owner overview or a more detailed product walkthrough.';
+      note.textContent=item.reviewOnly?'Synthetic-data UI concept recordings available to the site owner for private review only.':'Choose the owner overview or a detailed walkthrough of the recorded UI concept.';
     }else if(ready===1){
       status.textContent='One recording available';status.dataset.state='ready';
       note.textContent='The second recording is not yet available in this preview.';
