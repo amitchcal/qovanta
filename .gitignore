@@ -6,3 +6,6 @@ Thumbs.db
 node_modules/
 *.zip
 __pycache__/
+
+# Video assets are deployed separately after owner approval.
+public/media/software/

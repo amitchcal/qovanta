@@ -89,6 +89,12 @@ The prebuilt HTML is the deliverable. If editing the common navigation, content 
 
 ### Interactive review controls
 
-All nine fictional demos now include a top Website/Mobile switch. The mobile option opens the actual same-origin responsive page in a phone-width frame, not a zoomed screenshot. Closing the frame returns to the full website. Salon, interior and property concepts have three top palette buttons; the selected design updates the actual CSS theme and carries into the mobile view. These preview-only controls should be removed from a commissioned client site's launch build. The custom software portfolio at /software/index.html documents example workflow scopes; approved video files have not yet been provided.
+All nine fictional demos now include a top Website/Mobile switch. The mobile option opens the actual same-origin responsive page in a phone-width frame, not a zoomed screenshot. Closing the frame returns to the full website. Salon, interior and property concepts have three top palette buttons; the selected design updates the actual CSS theme and carries into the mobile view. These preview-only controls should be removed from a commissioned client site's launch build. The custom software portfolio at /software/index.html documents example workflow scopes and supplied recording durations; approved media URLs are configured separately.
 
 Validation: python scripts/validate_site.py, python scripts/test_routes.py, node scripts/test_contact.js, node scripts/test_demo_preview.js. The last two test JavaScript behavior through mock DOMs, not a real browser.
+
+### Software portfolio media delivery
+
+The code-only build contains ten categories, six provided video pairs and four pending pairs, with exact recorded durations. Video files are deliberately excluded from Git history. The public manifest at `public/assets/software-media.js` has disabled entries with `url: null` until content clearance and hosting are complete. For the owner-approved release, upload each approved MP4 to an eligible same-origin Hostinger document root (e.g. `/media/software/salon-owner.mp4`), or use another approved HTTPS video host. Set the corresponding `approved: true` and `url` only after verifying the asset; optionally set an authorized poster. Keep the original recordings backed up, publish only privacy-cleared and branding-approved versions, and verify byte-range playback and seek before public launch. Video playback is on demand with no autoplay or preloading. Owner-private review manifests are separate and must never be copied into a public repository.
+
+Run `node scripts/test_software_portfolio.js` for availability gating and player-control mock-DOM tests.
