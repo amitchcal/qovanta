@@ -86,7 +86,7 @@ $body="Qovanta website enquiry\nReference: ".$receipt."\n\nName: ".$name."\nRepl
 // No user-controlled sender or recipient. Hostinger default hosting sender is used.
 $headers=['Reply-To'=>$email,'MIME-Version'=>'1.0','Content-Type'=>'text/plain; charset=UTF-8','Content-Transfer-Encoding'=>'base64'];
 $accepted=false;
-try { $accepted=mail('info@accelsmith.com','Qovanta website enquiry '.$receipt,chunk_split(base64_encode($body),76,"\r\n"),$headers); }
+try { $accepted=mail('hello@qovanta.online','Qovanta website enquiry '.$receipt,chunk_split(base64_encode($body),76,"\r\n"),$headers); }
 catch (Throwable $e) { error_log('Qovanta enquiry: transport failed'); }
 if (!$accepted) reject(503,'The mail service did not accept your enquiry. Please email or call directly.');
 respond(200,['ok'=>true,'reference'=>$receipt,'message'=>'Your enquiry was accepted by the mail service. Delivery is not yet confirmed. Thank you.']);
